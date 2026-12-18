@@ -1,0 +1,14 @@
+:root {
+  --color-page-bg: #f4f6f8;
+  --color-text: #222;
+  --color-border: #d0d7de;
+  --color-tab-bg: #e9edf1;
+  --color-tab-bg-hover: #dde4ea;
+  --color-tab-text: #444;
+  --color-accent: #2f6fed;
+  --color-accent-light: #eaf1ff;
+  --color-white: #fff;
+  --color-reset: #e53935;
+  --color-reset-hover: #c62828;
+  --color-header: #282c34;
+}

@@ -1,0 +1,55 @@
+.smile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-white);
+}
+
+.smile-card__emoji {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.smile-card__emoji--button {
+  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-white);
+  cursor: pointer;
+}
+.smile-card__emoji--button:hover { background: var(--color-accent-light); }
+.smile-card__emoji--button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+.smile-card__name {
+  flex: 1;
+  text-align: center;
+  font-size: 16px;
+}
+
+.smile-card__heart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.smile-card__heart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--color-reset);
+}
+
+.smile-card__count {
+  position: relative;
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: bold;
+}

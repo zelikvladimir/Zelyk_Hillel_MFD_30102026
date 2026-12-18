@@ -1,0 +1,58 @@
+.generate-list__form {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.generate-list__label {
+  display: block;
+  margin: 0 0 8px;
+}
+
+.generate-list__input {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.generate-list__error {
+  margin: 8px 0 0;
+  color: var(--color-reset);
+}
+
+.generate-list__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.generate-list__columns {
+  display: flex;
+  gap: 16px;
+}
+
+.generate-list__column {
+  flex: 1;
+  min-width: 0;
+}
+
+.generate-list__column ul {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.generate-list__markup {
+  padding: 10px;
+  background: var(--color-page-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  max-height: 250px;
+  overflow: auto;
+}

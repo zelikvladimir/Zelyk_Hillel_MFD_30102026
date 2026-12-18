@@ -1,0 +1,24 @@
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+}
+
+.content__title {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.content__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.content__hint {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-accent-light);
+}

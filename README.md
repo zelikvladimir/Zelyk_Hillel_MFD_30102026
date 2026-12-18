@@ -1,38 +1,87 @@
 # Hillel: домашні завдання
 
-Навчальний проєкт курсу Hillel з JavaScript. Це статична веб-сторінка. Кожне домашнє завдання лежить в окремому JavaScript-файлі, і сторінка завантажує його за вибором користувача.
+Навчальний проєкт курсу Hillel з JavaScript. Це React-додаток (Vite), який збирає домашні завдання 2–10 і 12 в одному інтерфейсі.
+
+## Макет
+
+- **Header:** заголовок додатка.
+- **Sidebar:** вкладки домашніх завдань (Домашнє 2 … Домашнє 10, Домашнє 12) і кнопка RESET.
+- **Content:** вкладки завдань обраної домашки і блок «Результат» з виводом `console.log` завдання. Домашні 9, 10 і 12 відображають власний інтерфейс.
+
+## Технології
+
+- React 19
+- Vite
+- ESLint з `eslint-plugin-react-hooks`
+
+## Запуск
+
+Потрібен Node.js.
+
+```
+npm install
+npm run dev      # dev-сервер
+npm run build    # збірка у dist/
+npm run preview  # перегляд збірки
+npm run lint     # перевірка ESLint
+```
 
 ## Структура
 
 ```
-lesson_2/
-  index.html              — заглушка уроку 2
-home-work/
-  index.html              — сторінка домашніх завдань
-  index.js                — логіка сторінки: вибір групи і завдання, запуск скрипта
-  constants.js            — конствтни та їх гетери
-  utils.js                — спільні утиліти (getRandomInt)
-  styles.css              — стилі сторінки
-  home-work_2/            — завдання 2.1–2.5
-  home-work_3/            — завдання 3.1–3.8
-  home-work_4/            — завдання 4.1–4.5
+index.html
+vite.config.js
+eslint.config.js
+src/
+  main.jsx, App.jsx
+  components/
+    ui/        — Button (варіанти primary, secondary, outline, danger, tab, subtab, plain), OutputBlock
+    layout/    — Header, Sidebar, Content
+  features/homeworks/
+    index.js        — список домашок для навігації
+    tasks/          — логіка завдань: homeWork2.js … homeWork8.js
+    components/     — VoteEmoji (ДЗ 9), GenerateList (ДЗ 10), BestSmileVote і SmileCard (ДЗ 12)
+    hooks/          — useTaskRunner (запуск завдання і збір виводу)
+  utils/       — random.js, prompts.js, format.js, pluralRules.js
+  data/        — constants.js (набір символів, тестові користувачі)
+  styles/      — variables.css, global.css
+lesson_2/      — заглушка уроку 2
+home-work/     — попередня версія: статична сторінка на чистому JS (ДЗ 2–10)
 ```
 
-## Як працює сторінка
+## Як працюють завдання
 
-1. Користувач обирає групу (Домашнє 2, 3 або 4), а потім завдання.
-2. Сторінка перезавантажується з параметром `tab` в адресі.
-3. `index.js` додає на сторінку тег `<script>` з файлом завдання, наприклад `home-work_4/home-work_4-5.js`.
-4. Завдання зі списку `consoleHintTabs` у `constants.js` виводять результат у Console. Для них сторінка показує підказку.
+1. Користувач обирає домашнє в Sidebar, потім завдання у вкладках у Content.
+2. Для завдань з функцією `run(log)` хук `useTaskRunner` запускає її, збирає все, що завдання виводить через `log`, показує це в блоці «Результат» і дублює в Console браузера. Кнопка «Запустити ще раз» запускає завдання повторно.
+3. Завдання 2.1, 2.2, 2.3 і 8.1 використовують `prompt` та `alert`.
+4. Для завдань з `Component` (ДЗ 9, 10 і 12) у Content рендериться React-компонент.
+
+## Як додати завдання
+
+1. Створи функцію `run(log)` у файлі `src/features/homeworks/tasks/homeWorkN.js` (або компонент у `components/`).
+2. Додай завдання в масив `tasks` відповідної домашки. Нову домашку додай у `src/features/homeworks/index.js`.
+
+## Попередня версія (home-work/)
+
+Перший варіант проєкту: статична сторінка на чистому JavaScript без збірки. Лежить у папці `home-work/` і залишена для порівняння.
+
+```
+home-work/
+  index.html      — сторінка домашніх завдань
+  index.js        — вибір групи і завдання, запуск скрипта
+  constants.js    — константи та їх гетери
+  utils.js        — спільні утиліти (getRandomInt, getValidString, getValidNumber, mirrorConsoleTo)
+  pluralRules.js  — підбір форми слова за числом
+  styles.css      — стилі сторінки
+  home-work_2/ … home-work_8/   — файли завдань
+  home-work_9/, home-work_10/   — окремі сторінки (index.html + css + js)
+```
+
+Як працювала:
+1. Користувач обирає групу (Домашнє 2–10), потім завдання. Сторінка перезавантажується з параметром `tab` в адресі.
+2. `index.js` додає на сторінку тег `<script>` з файлом завдання, наприклад `home-work_4/home-work_4-5.js`.
+3. Завдання зі списку `CONSILE_HINT_TABS` у `constants.js` виводять результат у Console, і сторінка показує підказку. Для групи з `OUTPUT_BLOCK_GROUPS` (ДЗ 8) вивід дублюється в блок «Результат».
+4. Домашні 9 і 10 відкриваються окремими сторінками.
 5. Кнопка RESET відкриває сторінку без параметрів.
 
-## Запуск
-
-1. Відкрий `home-work/index.html` у браузері.
-2. Для завдань, що виводять результат у Console, відкрий консоль розробника (F12, вкладка Console).
-
-## Правила для файлів завдань
-
-- Файл починається з коментаря з номером і умовою завдання.
-- Розв'язок іде після коментаря. Альтернативні розв'язки залишаються закоментованими.
-- Нове завдання додай у відповідний блок `subtabs` в `index.html`. Якщо воно виводить результат у Console, додай його також до `consoleHintTabs` у `constants.js`.
+Запуск: відкрити `home-work/index.html` у браузері, для виводу в Console відкрити консоль розробника (F12, вкладка Console).

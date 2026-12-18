@@ -1,0 +1,41 @@
+.best-smile {
+  padding: 12px 14px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.best-smile__hint {
+  margin: 0 0 12px;
+  color: var(--color-tab-text);
+}
+
+.best-smile__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.best-smile__winners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.best-smile__show {
+  margin-top: 16px;
+}
+
+.best-smile__results {
+  margin-top: 16px;
+}
+
+.best-smile__results-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.best-smile__empty {
+  margin: 0;
+  color: var(--color-tab-text);
+}
