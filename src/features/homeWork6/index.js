@@ -1,4 +1,4 @@
-import { USERS } from '../../../data/constants.js';
+import { USERS } from './constants.js';
 
 const MIN_BALANCE = 2000;
 const MIN_BALANCE_CENTS = MIN_BALANCE * 100;

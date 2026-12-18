@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Button from '../../../components/ui/Button.jsx';
+import Button from '../../components/ui/Button.jsx';
 import './VoteEmoji.css';
 
 // Щоб додати смайлик, достатньо додати його в цей масив.

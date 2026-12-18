@@ -1,4 +1,4 @@
-import { CHARACTERS } from '../../../data/constants.js';
+import { CHARACTERS } from './constants.js';
 
 const getRandomChar = (str) => str[Math.floor(Math.random() * str.length)];
 

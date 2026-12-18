@@ -1,4 +1,4 @@
-import { getRandomInt } from '../../../utils/random.js';
+import { getRandomInt } from '../../utils/random.js';
 
 /** 4.1 Числа від 20 до 30 з кроком 0,5. */
 function task1(log) {

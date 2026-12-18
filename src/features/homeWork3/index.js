@@ -1,4 +1,4 @@
-import { getRandomInt } from '../../../utils/random.js';
+import { getRandomInt } from '../../utils/random.js';
 
 /** 3.1 Яке з двох чисел більше. */
 function task1(log) {

@@ -1,5 +1,5 @@
-import { getValidString, getValidNumber } from '../../../utils/prompts.js';
-import { pluralForms, getWordForm } from '../../../utils/pluralRules.js';
+import { getValidString, getValidNumber } from '../../utils/prompts.js';
+import { pluralForms, getWordForm } from './pluralRules.js';
 
 /** Людина з ім'ям і віком. */
 class Person {

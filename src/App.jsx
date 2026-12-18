@@ -2,8 +2,8 @@ import { useState } from 'react';
 import Header from './components/layout/Header.jsx';
 import Sidebar from './components/layout/Sidebar.jsx';
 import Content from './components/layout/Content.jsx';
-import useTaskRunner from './features/homeworks/hooks/useTaskRunner.js';
-import { homeWorks } from './features/homeworks/index.js';
+import useTaskRunner from './hooks/useTaskRunner.js';
+import { homeWorks } from './features/index.js';
 
 export default function App() {
   const [activeHomeWorkId, setActiveHomeWorkId] = useState(null);

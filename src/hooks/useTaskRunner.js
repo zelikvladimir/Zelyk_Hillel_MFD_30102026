@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { formatLogArgs } from '../../../utils/format.js';
+import { formatLogArgs } from '../utils/format.js';
 
 /**
  * Запускає завдання, збирає все, що воно виводить через `log`, і зберігає вибране завдання.

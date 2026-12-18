@@ -37,13 +37,14 @@ src/
   components/
     ui/        — Button (варіанти primary, secondary, outline, danger, tab, subtab, plain), OutputBlock
     layout/    — Header, Sidebar, Content
-  features/homeworks/
-    index.js        — список домашок для навігації
-    tasks/          — логіка завдань: homeWork2.js … homeWork8.js
-    components/     — VoteEmoji (ДЗ 9), GenerateList (ДЗ 10), BestSmileVote і SmileCard (ДЗ 12)
-    hooks/          — useTaskRunner (запуск завдання і збір виводу)
-  utils/       — random.js, prompts.js, format.js, pluralRules.js
-  data/        — constants.js (набір символів, тестові користувачі)
+  features/        — кожне домашнє завдання є окремою фічею
+    index.js       — список домашок для навігації
+    homeWork2/ … homeWork8/   — index.js з завданнями (homeWork5 і homeWork6 мають свої constants.js, homeWork8 — pluralRules.js)
+    homeWork9/     — VoteEmoji
+    homeWork10/    — GenerateList
+    homeWork12/    — BestSmileVote, SmileCard
+  hooks/       — useTaskRunner (запуск завдання і збір виводу)
+  utils/       — random.js, prompts.js, format.js
   styles/      — variables.css, global.css
 lesson_2/      — заглушка уроку 2
 home-work/     — попередня версія: статична сторінка на чистому JS (ДЗ 2–10)
@@ -58,8 +59,9 @@ home-work/     — попередня версія: статична сторі�
 
 ## Як додати завдання
 
-1. Створи функцію `run(log)` у файлі `src/features/homeworks/tasks/homeWorkN.js` (або компонент у `components/`).
-2. Додай завдання в масив `tasks` відповідної домашки. Нову домашку додай у `src/features/homeworks/index.js`.
+1. Створи папку фічі `src/features/homeWorkN/` з `index.js`, який експортує домашнє: `{ id, title, tasks }`.
+2. Кожне завдання в `tasks` має функцію `run(log)` або React-компонент `Component` (файли компонента лежать у тій самій папці).
+3. Додай домашнє в масив у `src/features/index.js`.
 
 ## Попередня версія (home-work/)
 

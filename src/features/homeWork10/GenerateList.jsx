@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import Button from '../../../components/ui/Button.jsx';
-import OutputBlock from '../../../components/ui/OutputBlock.jsx';
+import Button from '../../components/ui/Button.jsx';
+import OutputBlock from '../../components/ui/OutputBlock.jsx';
 import './GenerateList.css';
 
 const DEFAULT_INPUT = '[1, 2, [1.1, 1.2, 1.3], 3]';

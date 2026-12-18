@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Button from '../../../components/ui/Button.jsx';
+import Button from '../../components/ui/Button.jsx';
 import SmileCard from './SmileCard.jsx';
 import './BestSmileVote.css';
 

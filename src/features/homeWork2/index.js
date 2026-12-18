@@ -1,4 +1,4 @@
-import { getRandomInt } from '../../../utils/random.js';
+import { getRandomInt } from '../../utils/random.js';
 
 /** 2.1 Привітання через prompt і alert. */
 function task1() {
