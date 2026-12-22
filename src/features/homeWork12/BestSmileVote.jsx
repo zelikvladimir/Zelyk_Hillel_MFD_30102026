@@ -16,13 +16,15 @@ const EMOJIS = [
   { emoji: '😢', name: 'Сльози' },
 ];
 
+const RESULTS_ID = 'best-smile-results';
+
 /**
  * Знаходить смайлики з найбільшою кількістю голосів.
  *
  * @param {number[]} votes Голоси за кожен смайлик (за індексом у EMOJIS).
  * @returns {{max: number, winners: {emoji: string, name: string, votes: number}[]}} Максимум і всі лідери.
  */
-function getWinners(votes) {
+export function getWinners(votes) {
   const max = Math.max(...votes);
   const winners = EMOJIS.map((item, index) => ({ ...item, votes: votes[index] })).filter(
     (item) => item.votes === max
@@ -33,11 +35,13 @@ function getWinners(votes) {
 /** 12.1 Голосування за найкращий смайлик. */
 export default function BestSmileVote() {
   const [votes, setVotes] = useState(() => EMOJIS.map(() => 0));
-  // Результат фіксується в момент натискання «Show Results».
+  // Результат фіксується під час натискання «Показати результати».
   const [results, setResults] = useState(null);
 
   const vote = (index) => {
     setVotes((prev) => prev.map((count, i) => (i === index ? count + 1 : count)));
+    // Після нового голосу попередній результат уже неактуальний.
+    setResults(null);
   };
 
   const showResults = () => setResults(getWinners(votes));
@@ -50,32 +54,45 @@ export default function BestSmileVote() {
 
       <div className="best-smile__list">
         {EMOJIS.map(({ emoji, name }, index) => (
-          <SmileCard key={emoji} emoji={emoji} name={name} votes={votes[index]} onVote={() => vote(index)} />
+          <SmileCard
+            key={emoji}
+            emoji={emoji}
+            name={name}
+            votes={votes[index]}
+            onVote={() => vote(index)}
+          />
         ))}
       </div>
 
-      <Button className="best-smile__show" onClick={showResults}>
-        Show Results
+      <Button className="best-smile__show" onClick={showResults} aria-controls={RESULTS_ID}>
+        Показати результати
       </Button>
 
-      {results && (
-        <div className="best-smile__results" aria-live="polite">
-          {results.max === 0 ? (
-            <p className="best-smile__empty">Ще ніхто не проголосував.</p>
-          ) : (
-            <>
-              <h3 className="best-smile__results-title">
-                {results.winners.length > 1 ? 'Переможці (однакова кількість голосів):' : 'Переміг:'}
-              </h3>
-              <div className="best-smile__winners">
-                {results.winners.map((winner) => (
-                  <SmileCard key={winner.emoji} emoji={winner.emoji} name={winner.name} votes={winner.votes} />
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-      )}
+      <div id={RESULTS_ID} aria-live="polite" aria-atomic="true">
+        {results && (
+          <div className="best-smile__results">
+            {results.max === 0 ? (
+              <p className="best-smile__empty">Ще ніхто не проголосував.</p>
+            ) : (
+              <>
+                <h3 className="best-smile__results-title">
+                  {results.winners.length > 1 ? 'Переможці (однакова кількість голосів):' : 'Переміг:'}
+                </h3>
+                <div className="best-smile__winners">
+                  {results.winners.map((winner) => (
+                    <SmileCard
+                      key={winner.emoji}
+                      emoji={winner.emoji}
+                      name={winner.name}
+                      votes={winner.votes}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
